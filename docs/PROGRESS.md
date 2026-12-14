@@ -65,6 +65,7 @@
 - #17 conflicted with `main` (PR8 refactor `c1922fa`) in `layout.tsx` and this file. Merged `origin/main` into `landing_public_pages` locally (no rebase, no force push): root layout keeps only the `ChildrenProps` import (PR9 header replaces `main`'s `Link`). Earlier uncommitted port of the same refactor is now redundant; it also had stale `auth-form.tsx` (unstyled) and `nav-items.ts` (`/se arch`) edits. Saved in `git stash` rather than deleted. Log entries 2026-11-20 to 11-24 restored from it.
 - Gate: frontend lint, TypeScript, format, production build and pre-commit hooks pass. Next.js 16.4.1 reports a known security advisory; upgrade not done, needs Owner decision.
 - Not pushed.
+- Backend CI failed on #17 (same cause as #16): pip-audit found 32 new CVEs in filelock 4.2.6, dnspython 2.9.0, opentelemetry-api 1.45.1. Upgraded only these in `uv.lock` (filelock 4.5.3, dnspython 2.9.2, OpenTelemetry set 1.46.1/0.67b1). Ruff, mypy, Bandit, pip-audit pass; app imports.
 
 ### 2026-11-24 | Audit through implemented PR10
 - Audited current PR9 working tree and PR10 backend in a temporary archive, without switching branches or applying migrations. Restored API client shared types/render-scoped profile deduplication after stale editor changes; restored Prettier ESLint integration and formatted four affected files.
