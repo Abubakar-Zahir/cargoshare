@@ -2,7 +2,7 @@ import "@/app/globals.css";
 
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist } from "next/font/google";
-import type { ReactNode } from "react";
+import type { ChildrenProps } from "@/lib/types";
 
 import SiteHeader from "@/components/marketing/site-header";
 import { env } from "@/env";
@@ -47,7 +47,7 @@ export const generateViewport = async (): Promise<Viewport> => {
   };
 };
 
-const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
+const RootLayout = async ({ children }: ChildrenProps) => {
   const theme = await getSavedTheme();
 
   return (

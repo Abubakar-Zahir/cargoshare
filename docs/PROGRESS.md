@@ -66,6 +66,13 @@
 - Notes:
 -->
 
+### 2026-11-17 | PR8 review: shared profile guard and centralized types
+- Owner explicitly authorized committing these changes to PR8 and pushing `app_shell_dashboard`. The checkout is already on that branch; unrelated untracked files are excluded.
+- Owner requested reuse of repeated token/profile checks and separate type declarations. On the current `add_comment` branch, added request-scoped `requireProfile()` and used it in the protected app layout/dashboard. It preserves redirects for absent tokens/profiles and returns a validated profile.
+- Moved layout, component, navigation and theme types into `src/lib/types.ts`, keeping API types derived from the generated schema. Runtime constants stay in their existing modules. The environment schema's own inferred `PublicEnv` remains colocated with its config-loader schema.
+- Lint, TypeScript, formatting and temporary helper checks pass (missing token skips the API and redirects; missing profile redirects; valid profile returns). Changes are uncommitted; unrelated untracked files preserved. This Owner-requested refactor spans existing PR7/PR8 components rather than introducing a new feature PR.
+- Full repository pre-commit gate and webpack production build pass. Next.js 16.4.1 emitted a known-vulnerability upgrade notice; the CLI-directed retry completed successfully with the warning. Dependencies were not changed.
+
 ### 2026-11-16 | PR9 and PR10 authorized
 - Owner requested the next two PRs. Existing PR7/PR8 commits preserved; unrelated untracked files left untouched. PR9 branch `landing_public_pages` from PR8. Local implementation/commits only; teaching can follow the requested build work.
 - PR9: 15 counted files. Public landing, licensed local city photos with visible attribution, shared header/footer, 404/retry error page and search/share metadata. Auth redirects target the dashboard while the home stays public. Root layout reused; credits documented in footer/roadmap rather than extra route group and credit file.
