@@ -6,17 +6,11 @@
 ## Current Step
 | Field | Value |
 |---|---|
-| Step | PR9 landing/public pages, then PR10 Trips API |
-| Status | IN PROGRESS: Owner requested both steps on 2026-11-16 |
-| Branch | `landing_public_pages`, based on PR8 `e5dd9d8`; PR10 will have its own branch |
-| Next step | Verify and commit PR9, then implement and verify PR10; no pushing or database migration application |
+| Step | PR9 landing/public pages (#17), then PR10 Trips API |
+| Status | PR OPEN: #17; `main` merged into the branch locally 2026-12-14 to clear conflicts, not yet pushed |
+| Branch | `landing_public_pages`; PR10 on `trips_api` (local, 1 commit, needs `main` merged in) |
+| Next step | Owner pushes `landing_public_pages`; PR9 teaching (Section 10) still due; then PR10 |
 
-
-
-### 2026-11-20 | PR9 layout adjustment
-- Owner requested wider matching header/footer and centered landing content. Unified responsive side padding, centered hero/buttons and steps heading, bounded step rows with tighter columns, and updated city image sizes for the wider layout. Footer links wrap on small screens.
-- Follow-up: centered pricing, trust and final signup sections and city captions; standardized section spacing and heading sizes. Pricing switches to two columns at tablet width.
-- TypeScript, full frontend ESLint and changed-file formatting checks pass. Owner requested committing these layout changes on PR9; no push requested.
 
 ## Steps
 > Renumbered 2026-10-16: backend setup is PR1, frontend setup is PR2, old PR1 to PR28 are now PR3 to PR30. History below keeps the old numbers.
@@ -27,13 +21,13 @@
 | PR2 | Frontend setup | 19 Oct | DONE | #5 | 2026-10-20 |
 | PR3 | Profiles table and lockdown | 20 Oct | DONE | #6 | 2026-10-20 |
 | PR3b | Frontend baseline config and project checks | 2 Nov | DONE | #8 | 2026-11-02 |
-| PR4 | Backend auth and /me | 21 Oct | PR OPEN (pushed; opening not confirmed) | branch `sign_in_backend` | |
-| PR5 | Log in and log out | 22 Oct | PR OPEN (pushed; opening not confirmed) | branch `sign_in_frontend` | |
-| PR6 | Own sign-in, sign up, forgot password, protected pages | 23 Oct | IN PROGRESS | branch `sign_in_complete` | |
-| PR7 | Design basics | 26 Oct | IN PROGRESS | branch `design_basics_v2` | |
-| PR8 | App shell and Dashboard v1 | 27 Oct | AWAITING REVIEW (teaching deferred by Owner) | branch `app_shell_dashboard` | |
-| PR9 | Landing and public pages | 28 Oct | NOT STARTED | | |
-| PR10 | Trips API | 29 Oct | NOT STARTED | | |
+| PR4 | Backend auth and /me | 21 Oct | DONE | #9 | 2026-11-04 |
+| PR5 | Log in and log out | 22 Oct | DONE | #10 | 2026-11-04 |
+| PR6 | Own sign-in, sign up, forgot password, protected pages | 23 Oct | DONE (old #11 closed unmerged; split into 6a/6b/6c) | #12, #13, #14 | 2026-11-06, 2026-11-07, 2026-11-12 |
+| PR7 | Design basics | 26 Oct | DONE | #15 | 2026-11-16 |
+| PR8 | App shell and Dashboard v1 | 27 Oct | DONE (merged with 1 of 3 CI checks failing; teaching deferred by Owner) | #16 | 2026-11-19 |
+| PR9 | Landing and public pages | 28 Oct | PR OPEN | #17 | |
+| PR10 | Trips API | 29 Oct | IN PROGRESS (local commit, migration not applied) | branch `trips_api` | |
 | PR11 | Trip search API | 30 Oct | NOT STARTED | | |
 | PR12 | My trips screen | 2 Nov | NOT STARTED | | |
 | PR13 | Post and edit a trip | 3 Nov | NOT STARTED | | |
@@ -65,6 +59,29 @@
 - Next:
 - Notes:
 -->
+
+### 2026-12-14 | PR9 conflicts with main
+- Steps table updated from GitHub: PR4 to PR8 merged (#9, #10, #12 to #16); old PR6 #11 closed unmerged. #16 merged with 1 of 3 CI checks failing; failing job not yet identified.
+- #17 conflicted with `main` (PR8 refactor `c1922fa`) in `layout.tsx` and this file. Merged `origin/main` into `landing_public_pages` locally (no rebase, no force push): root layout keeps only the `ChildrenProps` import (PR9 header replaces `main`'s `Link`). Earlier uncommitted port of the same refactor is now redundant; it also had stale `auth-form.tsx` (unstyled) and `nav-items.ts` (`/se arch`) edits. Saved in `git stash` rather than deleted. Log entries 2026-11-20 to 11-24 restored from it.
+- Gate: frontend lint, TypeScript, format, production build and pre-commit hooks pass. Next.js 16.4.1 reports a known security advisory; upgrade not done, needs Owner decision.
+- Not pushed.
+
+### 2026-11-24 | Audit through implemented PR10
+- Audited current PR9 working tree and PR10 backend in a temporary archive, without switching branches or applying migrations. Restored API client shared types/render-scoped profile deduplication after stale editor changes; restored Prettier ESLint integration and formatted four affected files.
+- Current frontend route generation, TypeScript, ESLint, formatting and webpack production build pass. Build required running outside the sandbox after its TypeScript subprocess output failed to parse inside restrictions.
+- Production browser passes 320/375/768/1280/1920px with JS on/off: no horizontal overflow, city images loaded, logged-out dashboard redirects, unknown public URL returns 404, robots/sitemap/OG image endpoints respond correctly. No signed-in live database flow tested.
+- Current backend and separate PR10 backend pass Ruff lint/format, strict mypy and Bandit. Isolated Argon2 matching/rejection and JWT round-trip/tampering checks pass without database access.
+- Open: PR10 migration/live database integration unverified; PR10 branch lacks later PR8 refactor and PR9 layout commit; original PR9 first-load JS budget remains unresolved. DOB-based password reset is a documented development-only limitation pending OTP; deleting refresh tokens does not immediately invalidate already-issued access tokens.
+- No commit or push performed. Temporary production preview stopped after checks.
+
+### 2026-11-23 | Bring latest PR8 refactor into PR9
+- PR9 already includes layout commit 682cff8 but lacked PR8 follow-up c1922fa. Applied its shared profile guard and centralized component types while preserving the marketing header and wider landing layout. Fixed local /se arch typo to /search.
+- No migration applied or push performed.
+
+### 2026-11-20 | PR9 layout adjustment
+- Owner requested wider matching header/footer and centered landing content. Unified responsive side padding, centered hero/buttons and steps heading, bounded step rows with tighter columns, and updated city image sizes for the wider layout. Footer links wrap on small screens.
+- Follow-up: centered pricing, trust and final signup sections and city captions; standardized section spacing and heading sizes. Pricing switches to two columns at tablet width.
+- TypeScript, full frontend ESLint and changed-file formatting checks pass. Owner requested committing these layout changes on PR9; no push requested.
 
 ### 2026-11-17 | PR8 review: shared profile guard and centralized types
 - Owner explicitly authorized committing these changes to PR8 and pushing `app_shell_dashboard`. The checkout is already on that branch; unrelated untracked files are excluded.
